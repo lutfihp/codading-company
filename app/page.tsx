@@ -1,3 +1,25 @@
+import { Navbar } from '@/components/Navbar'
+import { Hero } from '@/components/Hero'
+import { About } from '@/components/About'
+import { Services } from '@/components/Services'
+import { Portfolio } from '@/components/Portfolio'
+import { Insights } from '@/components/Insights'
+import { Contact } from '@/components/Contact'
+import { Footer } from '@/components/Footer'
+
 export default function Home() {
-  return <main>Codading — coming soon</main>
+  return (
+    <>
+      <Navbar />
+      <main>
+        <Hero />
+        <About />
+        <Services />
+        <Portfolio />
+        <Insights />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  )
 }
