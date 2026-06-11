@@ -4,7 +4,7 @@
 
 Company profile website for **Codading**, a small software house based in Indonesia. Static site built with Next.js 15 (App Router, `output: 'export'`) and Tailwind CSS v3.
 
-**Status:** Fully built and committed. 10 tests passing. Static export works (`npm run build` → `out/`). Pushed to GitHub (`main` branch). Remaining work is filling in real content placeholders (see below).
+**Status:** Fully built and pushed to GitHub (`main`). 10 tests passing. Static export works. Portfolio updated with 5 real projects. Insights section hidden (no articles yet). Remaining work: supply project images + WhatsApp number.
 
 ---
 
@@ -38,8 +38,8 @@ components/
   Hero.tsx          CSS blobs, dotted texture, staggered scroll reveal, two CTAs.
   About.tsx         12-col grid: narrative (7) + 3 pillar cards (5).
   Services.tsx      4 service cards in 2-col grid. Hover lifts icon tile.
-  Portfolio.tsx     3 project cards. Cards 1+2 half-width, card 3 full-width row.
-  Insights.tsx      3 blog cards. "Written by the founder" byline pill.
+  Portfolio.tsx     5 project cards. [half][half] / [full-width hero] / [half][half] layout. Images use object-contain.
+  Insights.tsx      3 blog cards. HIDDEN — not rendered in page.tsx or nav until articles are ready.
   Contact.tsx       Dark bg-ink-900 panel. WhatsApp card + Email card.
   Footer.tsx        3-col footer (brand/nav/contact). LocaleToggle in bottom bar.
   LocaleToggle.tsx  Shared EN/ID segmented pill. Used in Navbar + Footer.
@@ -111,36 +111,31 @@ Tests are in `__tests__/` at the repo root (3 files, 10 tests total).
 
 ## Placeholders to Fill
 
-All remaining work is substituting real values for these placeholders:
-
 ### WhatsApp number
-Replace `PLACEHOLDER` in:
-- `components/Contact.tsx` line ~69: `href="https://wa.me/PLACEHOLDER"` and display text
-- `components/Footer.tsx` line ~64: same
+Replace `PLACEHOLDER` in two places:
+- `components/Contact.tsx` line ~69: `href="https://wa.me/PLACEHOLDER"`
+- `components/Footer.tsx` line ~63: `href="https://wa.me/PLACEHOLDER"`
+
+The number is NOT shown as visible text — only the link href needs updating. Clicking the button/link opens WhatsApp directly.
 
 ### Project images
 In `lib/images.ts`, fill the empty strings with real hosted image URLs:
 ```ts
-proj1: '', // Online Tutoring Platform screenshot
-proj2: '', // TokoKita screenshot
-proj3: '', // SekolahKu screenshot
+proj1: '', // Concept Cafe
+proj2: '', // Noire Clinic
+proj3: '', // Mutawazin (hero)
+proj4: '', // Sekolah BPU
+proj5: '', // Tresna Wedding
 ```
-Portfolio component renders a striped CSS placeholder div when URL is `''`.
+Images use `object-contain` — full image shown with cream background filling any unused space. No cropping. Landscape screenshots recommended.
 
-### Live project URL
-In `components/Portfolio.tsx`, find the Online Tutoring Platform card and replace `liveUrl="#"` with the real URL.
-
-### Blog posts
-In `lib/content.ts`, update these keys (both EN and ID):
-- `post1.title`, `post1.excerpt`
-- `post2.title`, `post2.excerpt`
-- `post3.title`, `post3.excerpt`
-- `post.meta` (date/read-time line shown on all cards)
-
-In `components/Insights.tsx`, replace `href="#"` on the "Read more" links with real Medium/blog URLs.
-
-### Project description
-In `lib/content.ts`, update `proj1.desc` (EN + ID) with the real Online Tutoring Platform description.
+### Insights (when articles are ready)
+To restore the Insights section:
+1. Add `import { Insights } from '@/components/Insights'` to `app/page.tsx`
+2. Add `<Insights />` between `<Portfolio />` and `<Contact />`
+3. Add `{ key: 'nav.blog', href: '#blog' }` back to `NAV_LINKS` in `Navbar.tsx` and `Footer.tsx`
+4. Update `post1.*`, `post2.*`, `post3.*`, `post.meta` keys in `lib/content.ts` (EN + ID)
+5. Replace `href="#"` on "Read more" links in `Insights.tsx` with real Medium/blog URLs
 
 ---
 
@@ -154,18 +149,16 @@ In `lib/content.ts`, update `proj1.desc` (EN + ID) with the real Online Tutoring
 ## Git History
 
 ```
+456333d  feat: hide whatsapp number from display, keep link functional
+a9690f1  feat: hide insights section until articles are ready
+5d6be91  feat: update portfolio with 5 real projects and live links
+e6a4664  chore: add proj4 and proj5 image placeholder slots
+3d0195b  content: replace portfolio placeholders with real project copy
+17ffe71  docs: update CLAUDE.md with session progress and current state
 75909b0  content: shift voice from solo developer to company (we/our/kami)
 3917fbe  docs: add VPS deployment guide
 6573cb4  chore: ignore handoffs, superpowers docs, and OS/editor files
 555057c  feat: add favicon, PNG icon, and Apple touch icon
-37c5762  docs: add CLAUDE.md for session continuity
-e2ac4af  chore: add docs, design handoffs, and package lockfile
-ab5f8bc  feat: add all 8 sections, compose page, verify static build
-cbf654e  feat: add root layout, reveal CSS, and image constants
-c62a410  feat: add useScrollReveal IntersectionObserver hook
-6bb3ed1  feat: add LocaleContext with useLocale and useI18n hooks
-5f8ce2c  feat: add bilingual content catalog with key-parity tests
-99ea3fc  chore: scaffold Next.js 15 project with Tailwind and Vitest
 ```
 
 ---
@@ -177,7 +170,11 @@ c62a410  feat: add useScrollReveal IntersectionObserver hook
 - **`unoptimized: true`** — required for `next/image` with static export. Already set.
 - **`globals: true` in Vitest** — required for `@testing-library/jest-dom`. Already set.
 - **Tagline chosen: "Software, built one-on-one."** — "one-on-one" signals personal service, not headcount. Keep it.
-- **No real WhatsApp number yet** — use `PLACEHOLDER` until founder supplies it.
+- **No real WhatsApp number yet** — use `PLACEHOLDER` until founder supplies it. Number is hidden from display; only the `href` needs updating.
+- **Insights section hidden** — component and content keys preserved. Re-enable when articles exist (see Placeholders section).
+- **Portfolio images use `object-contain`** — shows full image with cream background fill. No cropping. Chosen by founder over `object-cover`.
+- **Portfolio: 5 cards, layout `[half][half] / [full] / [half][half]`** — proj3 (Mutawazin) is the full-width hero. All 5 have live URLs wired up.
+- **All concept projects have live demo URLs** — `concept-*.codading.site` subdomains.
 - **Company voice throughout** — content.ts uses "we/our/kami". Do not revert to first-person singular.
 - **Favicon via App Router convention** — `app/icon.svg`, `app/icon.png`, `app/apple-icon.png`. Next.js auto-injects `<link>` tags. No manual metadata changes needed.
 - **Deployment: manual FileZilla upload** — build locally → upload `out/` to `/var/www/codading-company` via SFTP. See `deployment.md`.
