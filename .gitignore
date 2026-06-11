@@ -26,5 +26,16 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# superpowers brainstorm sessions
+# design handoffs (reference only, not source)
+handoffs/
+
+# superpowers brainstorming artifacts
+docs/superpowers/
+
+# superpowers runtime
 .superpowers/
+
+# editor & OS
+.vscode/
+Thumbs.db
+desktop.ini
