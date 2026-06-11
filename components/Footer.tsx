@@ -63,7 +63,7 @@ export function Footer() {
                   href="https://wa.me/PLACEHOLDER"
                   className="font-mono text-sm text-ink-500 hover:text-brand-600 transition-colors duration-200"
                 >
-                  wa.me/PLACEHOLDER
+                  {t('contact.whatsapp')}
                 </a>
               </li>
               <li>

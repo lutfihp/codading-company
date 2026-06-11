@@ -75,7 +75,6 @@ export function Contact() {
                   <WhatsAppIcon />
                   <div>
                     <div className="font-semibold">{t('contact.whatsapp')}</div>
-                    <div className="font-mono text-[0.75rem] text-white/80">wa.me/PLACEHOLDER</div>
                   </div>
                 </div>
                 <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
