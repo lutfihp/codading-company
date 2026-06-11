@@ -67,7 +67,7 @@ function ProjectCard({
             </span>
           ))}
         </div>
-        {badge === 'personal' && liveLabel && liveUrl && (
+        {liveLabel && liveUrl && (
           <a
             href={liveUrl}
             target="_blank"
@@ -122,24 +122,26 @@ export function Portfolio() {
           <ProjectCard
             title={t('proj1.title')}
             desc={t('proj1.desc')}
-            stack={['Next.js', 'TypeScript', 'Tailwind', 'Supabase', 'Stripe']}
+            stack={['Next.js', 'TypeScript', 'Tailwind CSS', 'Embla Carousel']}
             imageUrl={IMAGES.proj1}
-            badge="personal"
-            badgeLabel={t('badge.personal')}
+            badge="concept"
+            badgeLabel={t('badge.concept')}
             conceptNote={conceptNote}
             liveLabel={t('proj1.live')}
-            liveUrl="#"
+            liveUrl="https://concept-cafe.codading.site"
             isVisible={isVisible}
             delay={180}
           />
           <ProjectCard
             title={t('proj2.title')}
             desc={t('proj2.desc')}
-            stack={['React', 'Node.js', 'PostgreSQL', 'PWA']}
+            stack={['Next.js', 'React 19', 'TypeScript', 'Tailwind CSS', 'Framer Motion']}
             imageUrl={IMAGES.proj2}
             badge="concept"
             badgeLabel={t('badge.concept')}
             conceptNote={conceptNote}
+            liveLabel={t('proj2.live')}
+            liveUrl="https://concept-clinic.codading.site"
             isVisible={isVisible}
             delay={240}
           />
@@ -147,16 +149,44 @@ export function Portfolio() {
             <ProjectCard
               title={t('proj3.title')}
               desc={t('proj3.desc')}
-              stack={['Next.js', 'Tailwind', 'Sanity CMS']}
+              stack={['SvelteKit', 'FastAPI', 'MongoDB', 'TypeScript', 'Python']}
               imageUrl={IMAGES.proj3}
-              badge="concept"
-              badgeLabel={t('badge.concept')}
+              badge="personal"
+              badgeLabel={t('badge.personal')}
               conceptNote={conceptNote}
+              liveLabel={t('proj3.live')}
+              liveUrl="https://mutawazinprivate.com"
               wide
               isVisible={isVisible}
               delay={300}
             />
           </div>
+          <ProjectCard
+            title={t('proj4.title')}
+            desc={t('proj4.desc')}
+            stack={['Next.js 15', 'TypeScript', 'Tailwind CSS', 'next-intl']}
+            imageUrl={IMAGES.proj4}
+            badge="concept"
+            badgeLabel={t('badge.concept')}
+            conceptNote={conceptNote}
+            liveLabel={t('proj4.live')}
+            liveUrl="https://concept-school.codading.site"
+            isVisible={isVisible}
+            delay={360}
+          />
+          <ProjectCard
+            title={t('proj5.title')}
+            desc={t('proj5.desc')}
+            stack={['Next.js', 'React 19', 'TypeScript', 'Tailwind CSS']}
+            imageUrl={IMAGES.proj5}
+            badge="concept"
+            badgeLabel={t('badge.concept')}
+            conceptNote={conceptNote}
+            liveLabel={t('proj5.live')}
+            liveUrl="https://concept-wedding-planner.codading.site"
+            isVisible={isVisible}
+            delay={420}
+          />
         </div>
       </div>
     </section>
