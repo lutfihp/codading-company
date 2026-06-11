@@ -2,9 +2,9 @@
 
 ## What this is
 
-Company profile website for **Codading**, a solo software house based in Indonesia. Static site built with Next.js 15 (App Router, `output: 'export'`) and Tailwind CSS v3.
+Company profile website for **Codading**, a small software house based in Indonesia. Static site built with Next.js 15 (App Router, `output: 'export'`) and Tailwind CSS v3.
 
-**Status:** Fully built and committed. 10 tests passing. Static export works (`npm run build` → `out/`). Remaining work is filling in real content placeholders (see below).
+**Status:** Fully built and committed. 10 tests passing. Static export works (`npm run build` → `out/`). Pushed to GitHub (`main` branch). Remaining work is filling in real content placeholders (see below).
 
 ---
 
@@ -29,6 +29,9 @@ app/
   layout.tsx        Server component. LocaleProvider wraps everything. Fonts loaded here.
   page.tsx          Composes all 8 sections in order.
   globals.css       Tailwind directives + .reveal/.is-visible animation + scroll-margin.
+  icon.svg          SVG favicon (Next.js App Router convention — auto-injects <link>)
+  icon.png          PNG favicon fallback (512px)
+  apple-icon.png    Apple touch icon
 
 components/
   Navbar.tsx        Fixed header, scroll-blur, hamburger, LocaleToggle, CTA.
@@ -48,6 +51,8 @@ lib/
 
 hooks/
   useScrollReveal.ts  IntersectionObserver hook → { ref, isVisible }. Disconnects after first fire.
+
+deployment.md       VPS deployment guide (one-time nginx+certbot setup + recurring FileZilla workflow).
 ```
 
 ---
@@ -99,7 +104,7 @@ npm run build     # static export to out/
 npm run dev       # dev server at localhost:3000
 ```
 
-Tests are in `lib/__tests__/` (from the plan; verify actual location with `find . -name "*.test.*"`).
+Tests are in `__tests__/` at the repo root (3 files, 10 tests total).
 `globals: true` is set in `vitest.config.ts` — required for jest-dom matchers.
 
 ---
@@ -139,10 +144,22 @@ In `lib/content.ts`, update `proj1.desc` (EN + ID) with the real Online Tutoring
 
 ---
 
+## Git & Remote
+
+- **Remote:** `https://github.com/lutfihp/codading-company.git`
+- **Branch:** `main`
+- `handoffs/` and `docs/superpowers/` are gitignored and stripped from history
+- `.gitignore` also covers `.vscode/`, `Thumbs.db`, `desktop.ini`, `.superpowers/`
+
 ## Git History
 
 ```
-37ae6b5  chore: add docs, design handoffs, and package lockfile
+75909b0  content: shift voice from solo developer to company (we/our/kami)
+3917fbe  docs: add VPS deployment guide
+6573cb4  chore: ignore handoffs, superpowers docs, and OS/editor files
+555057c  feat: add favicon, PNG icon, and Apple touch icon
+37c5762  docs: add CLAUDE.md for session continuity
+e2ac4af  chore: add docs, design handoffs, and package lockfile
 ab5f8bc  feat: add all 8 sections, compose page, verify static build
 cbf654e  feat: add root layout, reveal CSS, and image constants
 c62a410  feat: add useScrollReveal IntersectionObserver hook
@@ -159,5 +176,8 @@ c62a410  feat: add useScrollReveal IntersectionObserver hook
 - **Static export** — `output: 'export'` in `next.config.ts`. No server-side features.
 - **`unoptimized: true`** — required for `next/image` with static export. Already set.
 - **`globals: true` in Vitest** — required for `@testing-library/jest-dom`. Already set.
-- **Tagline chosen: "Software, built one-on-one."** (Option A from brainstorm)
-- **No real WhatsApp number yet** — use `PLACEHOLDER` until founder supplies it
+- **Tagline chosen: "Software, built one-on-one."** — "one-on-one" signals personal service, not headcount. Keep it.
+- **No real WhatsApp number yet** — use `PLACEHOLDER` until founder supplies it.
+- **Company voice throughout** — content.ts uses "we/our/kami". Do not revert to first-person singular.
+- **Favicon via App Router convention** — `app/icon.svg`, `app/icon.png`, `app/apple-icon.png`. Next.js auto-injects `<link>` tags. No manual metadata changes needed.
+- **Deployment: manual FileZilla upload** — build locally → upload `out/` to `/var/www/codading-company` via SFTP. See `deployment.md`.
