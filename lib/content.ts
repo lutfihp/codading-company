@@ -10,10 +10,10 @@ const en: Record<string, string> = {
   'nav.cta': 'Contact Us',
 
   // hero
-  'hero.eyebrow': 'Solo software house · Indonesia',
+  'hero.eyebrow': 'Software house · Indonesia',
   'hero.title': 'Websites & software, built one‑on‑one.',
-  'hero.subtitle': 'Codading is a one-person studio helping local businesses, schools, and early-stage startups launch web products they can rely on — working ',
-  'hero.subtitle.strong': 'directly with the developer',
+  'hero.subtitle': 'Codading is a small software house helping local businesses, schools, and early-stage startups launch web products they can rely on — working ',
+  'hero.subtitle.strong': 'directly with our team',
   'hero.subtitle.after': ', no middlemen, no agency markup.',
   'hero.cta1': 'See Our Work',
   'hero.cta2': 'Start a Project',
@@ -21,21 +21,21 @@ const en: Record<string, string> = {
 
   // about
   'about.eyebrow': 'About',
-  'about.title': "Hi — I'm the developer who'll actually build your project.",
+  'about.title': "We build your project. Hands-on, start to finish.",
   'about.lead': "Codading isn't an agency with layers of account managers. It's ",
-  'about.lead.strong': 'one developer',
+  'about.lead.strong': 'a small, dedicated team',
   'about.lead.after': ' who designs, builds, and ships your product — and stays accountable for it.',
-  'about.body': "That means when you have a question, you talk to the person writing the code. No telephone game, no hidden subcontractors. Just honest, hands-on work and software that's built to last.",
+  'about.body': "That means when you have a question, you talk to the people actually building it. No telephone game, no hidden subcontractors. Just honest, hands-on work and software that's built to last.",
   'about.pillar1.title': 'Quality Work',
   'about.pillar1.desc': 'Clean, maintainable code and thoughtful design — built to professional standards, not cut corners.',
   'about.pillar2.title': 'Honest Communication',
   'about.pillar2.desc': 'Straight answers, realistic timelines, and regular updates. You always know where your project stands.',
   'about.pillar3.title': 'On-Time Delivery',
-  'about.pillar3.desc': 'Clear milestones and dependable delivery. I respect your launch dates and your budget.',
+  'about.pillar3.desc': 'Clear milestones and dependable delivery. We respect your launch dates and your budget.',
 
   // services
   'services.eyebrow': 'Services',
-  'services.title': 'What I can build for you',
+  'services.title': 'What we can build for you',
   'services.subtitle': 'From a simple company profile to a full software product — everything tailored to your business and your budget.',
   'svc1.title': 'Web Development',
   'svc1.desc': 'Company profiles, landing pages, and business websites that load fast, look great, and bring in customers.',
@@ -101,10 +101,10 @@ const id: Record<string, string> = {
   'nav.cta': 'Hubungi Kami',
 
   // hero
-  'hero.eyebrow': 'Software house solo · Indonesia',
+  'hero.eyebrow': 'Software house · Indonesia',
   'hero.title': 'Website & software, dibuat langsung bersama Anda.',
-  'hero.subtitle': 'Codading adalah studio satu orang yang membantu bisnis lokal, sekolah, dan startup tahap awal meluncurkan produk web yang andal — bekerja ',
-  'hero.subtitle.strong': 'langsung dengan pengembangnya',
+  'hero.subtitle': 'Codading adalah software house kecil yang membantu bisnis lokal, sekolah, dan startup tahap awal meluncurkan produk web yang andal — bekerja ',
+  'hero.subtitle.strong': 'langsung dengan tim kami',
   'hero.subtitle.after': ', tanpa perantara, tanpa biaya agensi.',
   'hero.cta1': 'Lihat Portofolio',
   'hero.cta2': 'Mulai Proyek',
@@ -112,21 +112,21 @@ const id: Record<string, string> = {
 
   // about
   'about.eyebrow': 'Tentang',
-  'about.title': 'Halo — saya pengembang yang akan benar-benar membuat proyek Anda.',
+  'about.title': 'Kami membangun proyek Anda. Langsung, dari awal hingga akhir.',
   'about.lead': 'Codading bukan agensi dengan banyak lapisan manajer. Hanya ',
-  'about.lead.strong': 'satu pengembang',
+  'about.lead.strong': 'tim kecil yang berdedikasi',
   'about.lead.after': ' yang merancang, membangun, dan merilis produk Anda — serta bertanggung jawab penuh atasnya.',
-  'about.body': 'Artinya, saat Anda punya pertanyaan, Anda berbicara langsung dengan orang yang menulis kodenya. Tanpa miskomunikasi, tanpa subkontraktor tersembunyi. Hanya kerja yang jujur, langsung, dan software yang dibuat untuk bertahan lama.',
+  'about.body': 'Artinya, saat Anda punya pertanyaan, Anda berbicara langsung dengan orang yang benar-benar membangunnya. Tanpa miskomunikasi, tanpa subkontraktor tersembunyi. Hanya kerja yang jujur, langsung, dan software yang dibuat untuk bertahan lama.',
   'about.pillar1.title': 'Kerja Berkualitas',
   'about.pillar1.desc': 'Kode yang rapi dan mudah dirawat serta desain yang matang — dibuat dengan standar profesional, bukan asal jadi.',
   'about.pillar2.title': 'Komunikasi Jujur',
   'about.pillar2.desc': 'Jawaban yang lugas, jadwal yang realistis, dan kabar berkala. Anda selalu tahu posisi proyek Anda.',
   'about.pillar3.title': 'Tepat Waktu',
-  'about.pillar3.desc': 'Tahapan yang jelas dan pengerjaan yang dapat diandalkan. Saya menghormati tenggat dan anggaran Anda.',
+  'about.pillar3.desc': 'Tahapan yang jelas dan pengerjaan yang dapat diandalkan. Kami menghormati tenggat dan anggaran Anda.',
 
   // services
   'services.eyebrow': 'Layanan',
-  'services.title': 'Yang bisa saya bangun untuk Anda',
+  'services.title': 'Yang bisa kami bangun untuk Anda',
   'services.subtitle': 'Dari profil perusahaan sederhana hingga produk software lengkap — semuanya disesuaikan dengan bisnis dan anggaran Anda.',
   'svc1.title': 'Pengembangan Web',
   'svc1.desc': 'Profil perusahaan, landing page, dan website bisnis yang cepat, tampil menarik, dan mendatangkan pelanggan.',
